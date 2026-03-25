@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consensus Canvas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Cloud Computing Mini Project</p>
+          <h1>Consensus Canvas</h1>
+          <p class="hero-text">
+            A fault-tolerant collaborative whiteboard powered by a Mini-RAFT cluster,
+            leader failover, and real-time event replication.
+          </p>
+        </div>
+        <div class="hero-status">
+          <div class="status-card highlight">
+            <span class="label">Cluster Status</span>
+            <strong id="leaderLabel">Searching for leader...</strong>
+            <span id="termLabel">Waiting for replica responses</span>
+          </div>
+          <div class="status-grid">
+            <div class="status-card">
+              <span class="label">Session</span>
+              <strong id="sessionLabel">Connecting</strong>
+            </div>
+            <div class="status-card">
+              <span class="label">Committed Events</span>
+              <strong id="commitLabel">0</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="control-panel glass">
+          <div class="panel-block">
+            <p class="panel-title">Drawing Tools</p>
+            <div class="tool-row">
+              <button id="brushButton" class="tool-chip active" type="button">Brush</button>
+              <button id="eraserButton" class="tool-chip" type="button">Eraser</button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <p class="panel-title">Brush Palette</p>
+            <div class="color-row" id="colorRow"></div>
+            <label class="custom-color">
+              <span>Custom Color</span>
+              <input id="customColor" type="color" value="#102542" />
+            </label>
+          </div>
+
+          <div class="panel-block">
+            <label class="panel-title" for="sizeRange">Stroke Weight</label>
+            <input id="sizeRange" type="range" min="2" max="18" value="6" />
+            <div class="range-readout"><span id="sizeLabel">6 px</span></div>
+          </div>
+
+          <div class="panel-block">
+            <p class="panel-title">Canvas Actions</p>
+            <button id="clearButton" class="action danger">Clear Board</button>
+          </div>
+
+          <div class="panel-block">
+            <p class="panel-title">Live Cluster</p>
+            <div id="replicaCards" class="replica-list"></div>
+          </div>
+        </section>
+
+        <section class="board-panel">
+          <div class="board-header glass">
+            <div>
+              <p class="panel-title">Realtime Board</p>
+              <p class="panel-subtitle">Draw from multiple tabs and watch committed strokes replicate live.</p>
+            </div>
+            <div id="connectionPill" class="connection-pill">Connecting</div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="board"></canvas>
+            <div id="cursorLayer" class="cursor-layer"></div>
+          </div>
+        </section>
+
+        <aside class="activity-panel glass">
+          <div class="presence-card">
+            <div class="activity-header">
+              <p class="panel-title">Connected Users</p>
+              <span id="userCount" class="feed-badge">0 online</span>
+            </div>
+            <div id="userList" class="user-list"></div>
+          </div>
+
+          <div class="activity-header users-gap">
+            <p class="panel-title">Activity Feed</p>
+            <span class="feed-badge">RAFT-lite</span>
+          </div>
+          <div id="activityFeed" class="activity-feed"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

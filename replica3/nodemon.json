@@ -1,0 +1,4 @@
+{
+  "watch": ["server.js", "../shared"],
+  "ext": "js,json"
+}

@@ -1,0 +1,4 @@
+{
+  "watch": ["server.js", "../frontend"],
+  "ext": "js,json,html,css"
+}
